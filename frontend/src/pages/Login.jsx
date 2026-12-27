@@ -1,7 +1,14 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/useAuth";
-import { LuMail, LuLogIn ,LuLockKeyhole, LuEye ,LuEyeOff, LuArrowRight} from "react-icons/lu";
+import {
+  Mail,
+  LogIn,
+  LockKeyhole,
+  Eye,
+  EyeOff,
+  ArrowRight,
+} from "lucide-react";
 import "../styles/login.css";
 
 export default function Login() {
@@ -45,7 +52,7 @@ export default function Login() {
           <h2 className="heading">Plan. Automate. <span className="highlight">Acheive.<svg viewBox="0 0 500 10" preserveAspectRatio="none"><path d="M2 10 Q90 -7 190 10" /></svg></span></h2>
           <p>Collaborate on proects and automate your workflows with ease.</p>
         </div>
-        <img src="../../assets/image1.png" alt="" srcset="" width={100} className="image1" />
+        <img src="../../assets/image1.png" alt="" srcSet="..." width={100} className="image1" />
       </div>
       <div className="login-container">
         <div className="login-greeting">
@@ -56,7 +63,7 @@ export default function Login() {
         </div>
         <form className="login-form" onSubmit={handleLogin}>
           <div className="login-data">
-            <label><LuMail /></label>
+            <label><Mail /></label>
             <input
               type="email"
               value={email}
@@ -66,7 +73,7 @@ export default function Login() {
           </div>
 
           <div className="login-data">
-            <label className="lock"><LuLockKeyhole /></label>
+            <label className="lock"><LockKeyhole /></label>
             <input
               type={showPassword?"text":"password"}
               value={password}
@@ -74,7 +81,7 @@ export default function Login() {
               placeholder="Enter your password"
             />
             <label className="eye" onClick={()=>setShowPassword(!showPassword)}>
-              {showPassword ? <LuEye /> : <LuEyeOff />}
+              {showPassword ? <Eye /> : <EyeOff />}
             </label>
           </div>
 
@@ -86,12 +93,12 @@ export default function Login() {
 
 
           <button type="submit" className='login-button' disabled={loading}>
-            {loading ? <p>Loading...</p> : <p><LuLogIn /><span>Login</span></p>}
+            {loading ? <p>Loading...</p> : <p><LogIn /><span>Login</span></p>}
           </button>
 
           <p className="create-account">
             Don't have an account?{" "}
-            <Link to="/register" className="link"><span>Register here</span><span className="i"><LuArrowRight /> </span></Link>
+            <Link to="/register" className="link"><span>Register here</span><span className="i"><ArrowRight /> </span></Link>
           </p>
         </form>
 

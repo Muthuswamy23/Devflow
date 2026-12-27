@@ -123,6 +123,9 @@
     border-radius: 20px;
     margin-bottom: 30px;
 }
+.user-name{
+    color: #02a799;
+}
 .task-overview{
     background-color: #fff;
     padding: 20px;

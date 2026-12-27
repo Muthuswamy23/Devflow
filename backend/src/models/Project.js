@@ -23,4 +23,6 @@ const projectSchema = mongoose.Schema({
 },{
     timestamps:true
 })
+
+projectSchema.index({ workspace: 1 });
 module.exports=mongoose.model("Project",projectSchema)

@@ -26,5 +26,6 @@ const notificationSchema = mongoose.Schema({
 },{
     timestamps:true
 })
-
+notificationSchema.index({ user: 1, createdAt: -1 });
+notificationSchema.index({ relatedEntity: 1 });
 module.exports=mongoose.model("Notification",notificationSchema)

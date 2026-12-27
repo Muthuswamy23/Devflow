@@ -31,4 +31,7 @@ const workspaceSchema = mongoose.Schema({
 },{
     timestamps:true
 })
+
+workspaceSchema.index({ owner: 1 });
+workspaceSchema.index({ "members.user": 1 });
 module.exports=mongoose.model("Workspace",workspaceSchema)

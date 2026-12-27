@@ -1,8 +1,15 @@
 import { useState } from 'react'
 import { Link } from "react-router-dom" 
 import api from "../services/api"
-import { LuMail ,LuLockKeyhole,LuEye,LuEyeOff,LuUserPlus,LuArrowRight} from 'react-icons/lu'
-import { FaRegUser} from 'react-icons/fa'
+import {
+  Mail,
+  LockKeyhole,
+  Eye,
+  EyeOff,
+  UserPlus,
+  ArrowRight,
+  UserRound,
+} from "lucide-react";
 import '../styles/register.css'
 
 export default function Register() {
@@ -55,7 +62,7 @@ export default function Register() {
 
         <form onSubmit={handleRegister}>
           <div className="data">
-            <label htmlFor="name"><FaRegUser/></label>
+            <label htmlFor="name"><UserRound/></label>
             <input
               id="name"
               type="text"
@@ -67,7 +74,7 @@ export default function Register() {
           </div>
 
           <div className="data">
-            <label htmlFor="email"><LuMail/></label>
+            <label htmlFor="email"><Mail/></label>
             <input
               id="email"
               type="email"
@@ -79,7 +86,7 @@ export default function Register() {
           </div>
 
           <div className="data">
-            <label htmlFor="password"><LuLockKeyhole/></label>
+            <label htmlFor="password"><LockKeyhole/></label>
             <input
               id="password"
               type={showPassword?"text":"password"}
@@ -89,12 +96,12 @@ export default function Register() {
               required
             />
             <label className="eye" onClick={()=>setShowPassword(!showPassword)}>
-              {showPassword ? <LuEye /> : <LuEyeOff />}
+              {showPassword ? <Eye /> : <EyeOff />}
             </label>
           </div>
           
           <div className="data">
-            <label htmlFor="confirm-password"><LuLockKeyhole/></label>
+            <label htmlFor="confirm-password"><LockKeyhole/></label>
             <input
               id="confirm-password"
               type={showConfirmPassword?"text":"password"}
@@ -104,7 +111,7 @@ export default function Register() {
               required
             />
             <label className="eye" onClick={()=>setShowConfirmPassword(!showConfirmPassword)}>
-              {showConfirmPassword ? <LuEye /> : <LuEyeOff />}
+              {showConfirmPassword ? <Eye /> : <EyeOff />}
             </label>
           </div>
           <div className="accept">
@@ -115,11 +122,11 @@ export default function Register() {
             </span>
           </div>
           <button type="submit" className='button' disabled={loading}>
-            {loading ? <p>Creating account...</p> : <p><LuUserPlus /><span>Create account</span></p>}
+            {loading ? <p>Creating account...</p> : <p><UserPlus /><span>Create account</span></p>}
           </button>
           <p className='login'>
             Already have an account?{" "}
-            <Link to="/login" className='link'><span>Login</span><span className="i"><LuArrowRight /> </span></Link>
+            <Link to="/login" className='link'><span>Login</span><span className="i"><ArrowRight /> </span></Link>
           </p>
         </form>
 
