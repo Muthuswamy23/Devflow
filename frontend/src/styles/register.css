@@ -1,0 +1,236 @@
+/* *{
+    outline: 1px solid red;
+} */
+.register-page{
+    padding: 30px;
+    width: 100vw;
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+    height: 100vh;
+    font-family: 'Poppins';
+}
+.register-container {
+    border: 1px solid #dadada;
+    box-shadow: 0px 0px 5px #64c0b8b0;
+    padding: 20px;
+    border-radius: 10px;
+    z-index: 2;
+    height: 540px;
+    opacity: 0;
+    animation: slideRight 1s ease-out forwards;
+    animation-delay: 0.3s;
+
+}
+.greetings {
+    text-align: center;
+    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    animation-delay: 0.3s;
+}
+.greetings h1 {
+    text-transform: capitalize;
+    font-size: 1.8rem;
+    font-weight: 600;
+    color: rgba(0, 0, 0, 0.896);
+    font-family: 'Poppins';
+}
+.greetings p{
+    white-space: nowrap;
+    color: #333333;
+    font-size: .9rem;
+    font-weight: 500;
+}
+.register-container form{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+.data{
+    border:1px solid #dadada;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: start;
+    border-radius: 10px;
+    position: relative;
+}
+.data input{
+    width: 100%;
+    height: 100%;
+    padding: 10px 3px;
+    font-size: 1.5rem;
+    font-weight: 400;
+    border-radius: 10px;
+    border: none;
+    outline: none;
+}
+.data label{
+    padding: 10px;
+    position: relative;
+    top: 2px;
+}
+.button{
+    width: 100%;
+    padding: 9px;
+    border-radius: 7px;
+    border: 1px solid #dadada;
+    font-family: 'Poppins';
+    background-color: #02a799;
+    font-size: 1.2rem;
+}
+.button p{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap:7px;
+    color: white;
+}
+.msg{
+    padding: 10px;
+    font-size: .8rem;
+    color: violet;
+    text-align: center;
+}
+.register-main{
+    width: 50%;
+    height: 530px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    opacity: 0;
+    animation: slideRight 1s ease-out forwards;
+    animation-delay: 0.13s;
+}
+.register-main .image2{
+    width: 100%;
+    z-index: -1;
+    animation-delay: 0.5s;
+}
+.login{
+    font-size: .8rem;
+    color: #7c7b7b;
+    font-weight: 600;
+    position: relative;
+}
+.login .link{
+    text-decoration: none;
+    display:inline-flex;
+    align-items: center;
+}
+.accept{
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 7px 2px;
+    white-space: nowrap;
+    font-size: .8rem;
+    color: #333333;
+}
+.accept .link{
+    font-weight: 500;
+    text-decoration: none;
+    display:inline-flex;
+    align-items: center;
+}
+.i{
+    position: relative;
+    top: 2px;
+    transform: translateX(3px);
+}
+.register-main .intro{
+    text-align: right;
+}
+.head{
+    padding-right: 20px;
+    font-size: 2.4rem;
+}
+.highlight {
+    color: #02a799;
+    position: relative;
+    display: inline-block;
+}
+@keyframes slideRight {
+    from {
+        opacity: 0;
+        transform: translateX(100px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+
+.logo {
+    animation-delay: 0.1s;
+}
+.intro p{
+    width: 100%;
+    margin-top: 20px;
+    padding-right: 20px;
+    font-size:1rem ;
+    color: #24302f;
+}
+
+@media screen and (max-width:942px) {
+    .register-main .image2{
+        width: 100%;
+        animation-delay: 0.5s;
+    }
+    .register-main{
+        width: 50%;
+        height: 500px;
+    }
+    .register-container{
+        margin-right: 0;
+    }
+    .intro p{
+        margin-top: 20px;
+        padding-right: 20px;
+        font-size:.9rem ;
+        color: #557877;
+    }
+    .head {
+        white-space: wrap;
+        margin-top: 10px;
+        padding-right: 20px;
+        font-size: 1.5rem;
+        font-weight: bold;
+        color: #24302f;
+    }
+}
+@media screen and (max-width:680px) {
+    .register-page{
+        flex-direction: column;
+        justify-content: center;
+    }
+    .register-main{
+        height: fit-content;
+    }
+    .register-main .intro{
+        display: none;
+    }
+    .register-main .image1{
+        z-index: 2;
+    }
+    .register-container {
+        border: none;
+        box-shadow: 0px 0px 0px #64c0b8b0;
+        padding: 20px;
+        border-radius: 10px;
+        margin-right: 0px;
+    }
+    .register-container::after{
+        content: '';
+        width: 90%;
+        margin: 20px;
+        height: 1px;
+        background-color: #dadada;
+        position: absolute;
+        z-index: -1;
+    }
+}

@@ -1,0 +1,23 @@
+# dependencies
+node_modules/
+
+# env
+.env
+
+# uploads
+uploads/
+
+# logs
+logs/
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# build
+dist/
+build/
+
+# temporary
+temp/

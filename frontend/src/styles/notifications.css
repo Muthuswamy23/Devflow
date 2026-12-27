@@ -1,0 +1,30 @@
+.notifications-metric-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.notifications-toolbar { align-items: flex-end; }
+.notifications-filter { display: flex; gap: 4px; padding: 4px; border: 1px solid #e6eeed; border-radius: 9px; background: #f8fbfa; }
+.notifications-filter button { display: inline-flex; align-items: center; gap: 6px; min-height: 30px; padding: 0 10px; border: 0; border-radius: 6px; background: transparent; color: #738885; font: inherit; font-size: 11px; cursor: pointer; }
+.notifications-filter button.active { background: #fff; color: #078f84; box-shadow: 0 1px 4px rgba(24, 62, 59, .09); font-weight: 650; }
+.notifications-filter button span { display: inline-grid; min-width: 17px; height: 17px; place-items: center; padding: 0 4px; border-radius: 20px; background: #e9f7f5; color: #078f84; font-size: 9px; }
+.notification-page-list { display: grid; border: 1px solid #e7efee; border-radius: 11px; overflow: hidden; }
+.notification-page-item { display: flex; align-items: flex-start; gap: 12px; padding: 15px; border-bottom: 1px solid #edf2f1; }
+.notification-page-item:last-child { border-bottom: 0; }
+.notification-page-item.unread { background: #f8fcfb; }
+.notification-page-icon { display: grid; width: 36px; height: 36px; flex: 0 0 36px; place-items: center; border-radius: 10px; background: #eaf7f5; color: #078f84; }
+.notification-page-item.read .notification-page-icon { background: #f1f4f3; color: #91a19e; }
+.notification-page-copy { min-width: 0; flex: 1; }
+.notification-page-titleline { display: flex; align-items: center; gap: 7px; }
+.notification-type-chip { padding: 4px 7px; border-radius: 20px; background: #f0f6f5; color: #64817e; font-size: 9px; font-weight: 700; text-transform: capitalize; }
+.notification-new-dot { width: 7px; height: 7px; border-radius: 50%; background: #02a799; }
+.notification-page-copy p { margin: 7px 0 5px; color: #3e5e5b; font-size: 12px; line-height: 1.55; }
+.notification-page-copy time { color: #98a6a4; font-size: 10px; }
+.notification-mark-button { min-height: 32px; margin-left: 8px; padding: 0 9px; font-size: 10px; }
+.notification-read-label { margin: 6px 2px 0 8px; color: #9aa9a6; font-size: 10px; }
+
+@media (max-width: 700px) {
+  .notifications-toolbar { align-items: flex-start; flex-direction: column; }
+  .notifications-metric-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 520px) {
+  .notification-page-item { gap: 9px; padding: 12px 10px; }
+  .notification-mark-button { width: 33px; min-width: 33px; overflow: hidden; padding: 0; font-size: 0; }
+  .notification-mark-button svg { flex: 0 0 15px; }
+}

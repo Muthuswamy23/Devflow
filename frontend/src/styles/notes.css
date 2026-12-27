@@ -1,0 +1,24 @@
+.notes-metric-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.notes-toolbar { align-items: flex-end; }
+.notes-controls { display: flex; align-items: flex-end; gap: 9px; }
+.notes-search { width: 220px; }
+.notes-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 13px; }
+.note-page-card { min-width: 0; padding: 16px; border: 1px solid #e5eeec; border-radius: 12px; background: #fff; transition: border-color .16s ease, box-shadow .16s ease, transform .16s ease; }
+.note-page-card:hover { transform: translateY(-2px); border-color: #b8dcd8; box-shadow: 0 9px 22px rgba(31, 93, 88, .06); }
+.note-card-topline { display: flex; align-items: center; gap: 8px; }
+.note-icon { display: grid; width: 33px; height: 33px; flex: 0 0 33px; place-items: center; border-radius: 9px; background: #eef8f6; color: #078f84; }
+.note-project-chip { max-width: 130px; overflow: hidden; padding: 5px 8px; border-radius: 20px; background: #f3f7f6; color: #6c8481; font-size: 10px; text-overflow: ellipsis; white-space: nowrap; }
+.note-card-actions { display: flex; gap: 1px; margin-left: auto; }
+.note-page-card h3 { overflow: hidden; margin: 15px 0 7px; color: #244443; font-size: 14px; text-overflow: ellipsis; white-space: nowrap; }
+.note-card-content { display: -webkit-box; min-height: 60px; overflow: hidden; margin: 0; color: #738885; font-size: 12px; line-height: 1.65; white-space: pre-wrap; -webkit-box-orient: vertical; -webkit-line-clamp: 3; }
+.note-page-card footer { margin-top: 14px; padding-top: 11px; border-top: 1px solid #eef2f1; color: #98a6a4; font-size: 10px; }
+.note-edit-project { margin: 0; padding: 10px 12px; border-radius: 8px; background: #f5f9f8; color: #627d7a !important; font-size: 12px; }
+
+@media (max-width: 1050px) { .notes-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 700px) {
+  .notes-toolbar { align-items: stretch; flex-direction: column; }
+  .notes-controls { align-items: stretch; flex-direction: column; }
+  .notes-search { width: auto; }
+  .notes-grid { grid-template-columns: 1fr; }
+  .notes-metric-grid { grid-template-columns: 1fr; }
+}

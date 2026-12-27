@@ -1,0 +1,16 @@
+.dashboard-layout {
+  display: flex;
+  min-height: 100vh;
+  background: #f9fafb;
+}
+.dashboard-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(0deg, #ffffff 75%, #edf5f4 100%);
+}
+.dashboard-content {
+  flex: 1;
+  padding: 30px;
+}
