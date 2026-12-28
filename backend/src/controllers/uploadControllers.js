@@ -3,30 +3,12 @@ const path = require("path");
 const mongoose = require("mongoose");
 const File = require("../models/file");
 const Project = require("../models/Project");
-const Workspace = require("../models/workspace");
+const getAccessibleProject = require("../utils/projectAccess");
 const getSafeUploadPath = require("../utils/uploadPath");
 const { createNotification } = require("../services/notificationServices");
 
 async function getProjectAccess(projectId, userId) {
-  if (!mongoose.isValidObjectId(projectId)) {
-    return { error: "Project not found", status: 404 };
-  }
-
-  const project = await Project.findById(projectId);
-  if (!project) return { error: "Project not found", status: 404 };
-
-  const workspace = await Workspace.findById(project.workspace);
-  const isProjectOwner = project.owner?.toString() === userId;
-  const isWorkspaceOwner = workspace?.owner?.toString() === userId;
-  const isMember = workspace?.members?.some(
-    (member) => member.user?.toString() === userId
-  );
-
-  if (!isProjectOwner && !isWorkspaceOwner && !isMember) {
-    return { error: "Access denied", status: 403 };
-  }
-
-  return { project, workspace };
+  return getAccessibleProject(projectId, userId);
 }
 
 const uploadFile = async (req, res, next) => {
@@ -40,6 +22,10 @@ const uploadFile = async (req, res, next) => {
     if (access.error) {
       await fs.unlink(req.file.path).catch(() => {});
       return res.status(access.status).json({ success: false, message: access.error });
+    }
+    if (!access.canWrite) {
+      await fs.unlink(req.file.path).catch(() => {});
+      return res.status(403).json({ success: false, message: "Viewer role cannot upload files" });
     }
 
     const savedFile = await File.create({
@@ -132,7 +118,7 @@ const deleteFile = async (req, res, next) => {
    const isUploader =
       file.uploadedBy.toString() === req.user.userId.toString();
 
-    if (!isUploader && !access.isWorkspaceOwner) {
+    if (!isUploader && !access.isWorkspaceOwner && !access.isProjectOwner && !access.isProjectManager) {
       return res.status(403).json({
         success: false,
         message: "Only the uploader or workspace owner can delete this file",

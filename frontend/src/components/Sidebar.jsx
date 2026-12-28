@@ -13,7 +13,7 @@ import { NavLink } from "react-router-dom";
 import { useAuth } from "../context/useAuth";
 import "../styles/sidebar.css";
 
-export default function Sidebar() {
+export default function Sidebar({ isOpen, onClose }) {
   const { logout } = useAuth();
 
   const navigation = [
@@ -26,7 +26,7 @@ export default function Sidebar() {
   ];
 
   return (
-    <aside className="sidebar">
+    <aside className={`sidebar ${isOpen ? "sidebar-open" : ""}`}>
       <div className="side-logo">
           <span className="logo"><svg  xmlns="http://www.w3.org/2000/svg"  width="200"  height="50"  viewBox="0 0 500 160"  fill="none">    <g    stroke="#00BFAE"    	strokeWidth="18"    strokeLinecap="round"    strokeLinejoin="round"  >    <path d="M20 55 H65" />    <path d="M8 80 H90" />    <path d="M22 105 H65" />    <path d="M105 35 L150 80 L105 125" />  </g>  <text    x="185"    y="108"    fill="#333333"    fontFamily="Inter, Arial, Helvetica, sans-serif"    fontSize="88"    fontWeight="700"    letterSpacing="-3"  >Devflow</text></svg></span>
       </div>  
@@ -39,6 +39,7 @@ export default function Sidebar() {
           return (
             <NavLink
               key={item.name}
+              onClick={onClose}
               to={item.path}
               className={({ isActive }) =>
                 isActive ? "nav-item active" : "nav-item"

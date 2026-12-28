@@ -52,7 +52,7 @@ export default function Login() {
           <h2 className="heading">Plan. Automate. <span className="highlight">Acheive.<svg viewBox="0 0 500 10" preserveAspectRatio="none"><path d="M2 10 Q90 -7 190 10" /></svg></span></h2>
           <p>Collaborate on proects and automate your workflows with ease.</p>
         </div>
-        <img src="../../assets/image1.png" alt="" srcSet="..." width={100} className="image1" />
+        <img src="../../assets/image1.png" alt="" srcSet="" width={100} className="image1" />
       </div>
       <div className="login-container">
         <div className="login-greeting">

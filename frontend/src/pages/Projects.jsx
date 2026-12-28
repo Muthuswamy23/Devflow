@@ -1,9 +1,10 @@
 import { useMemo, useState } from "react";
-import { CalendarDays, FolderKanban, Pencil, Plus, Trash2 } from "lucide-react";
+import { CalendarDays, FolderKanban, Pencil, Plus, Trash2, Users } from "lucide-react";
 import { Link } from "react-router-dom";
 import api from "../services/api";
 import CreateProject from "../components/CreateProject";
 import EditProject from "../components/EditProject";
+import TeamMembersModal from "../components/TeamMembersModal";
 import { MessageBanner, MetricCard, PageHeader, StatePanel } from "../components/PagePrimitives";
 import { formatDate, getErrorMessage } from "../utils/pageUtils";
 import useWorkspaceProjects from "../hooks/useWorkspaceProjects";
@@ -17,6 +18,7 @@ export default function Projects() {
   const [editingProject, setEditingProject] = useState(null);
   const [actionError, setActionError] = useState("");
   const [deletingId, setDeletingId] = useState(null);
+  const [managingProject, setManagingProject] = useState(null);
 
   const visibleProjects = useMemo(
     () => workspaceFilter === "all"
@@ -96,6 +98,9 @@ export default function Projects() {
                   <span className="project-card-mark" aria-hidden="true">{project.name?.slice(0, 1).toUpperCase() || "P"}</span>
                   <span className="project-workspace-chip">{project.workspaceName || "Workspace"}</span>
                   <div className="project-card-actions">
+                    <button className="df-icon-button" type="button" aria-label={`Manage members of ${project.name}`} title="Manage project members" onClick={() => setManagingProject(project)}>
+                      <Users size={15} />
+                    </button>
                     <button className="df-icon-button" type="button" aria-label={`Edit ${project.name}`} title="Edit project" onClick={() => setEditingProject(project)}>
                       <Pencil size={15} />
                     </button>
@@ -121,6 +126,14 @@ export default function Projects() {
           workspaceId={workspaceFilter !== "all" ? workspaceFilter : workspaces[0]?._id}
           onClose={() => setCreating(false)}
           onProjectCreated={() => { setCreating(false); refresh(); }}
+        />
+      )}
+      {managingProject && (
+        <TeamMembersModal
+          mode="project"
+          entity={managingProject}
+          onClose={() => setManagingProject(null)}
+          onChanged={refresh}
         />
       )}
       {editingProject && (

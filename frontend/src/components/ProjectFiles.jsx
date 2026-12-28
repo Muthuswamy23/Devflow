@@ -18,12 +18,19 @@ export default function ProjectFiles({ project }) {
   const [error, setError] = useState("");
   const inputRef = useRef(null);
 
+const projectId = project?._id;
+
   async function loadFiles() {
+    if (!projectId) {
+      setFiles([]);
+      setLoading(false);
+      return;
+    }
+
     try {
-      setLoading(true);
-      setError("");
-      const response = await api.get(`/files/project/${project._id}`);
+      const response = await api.get(`/files/project/${projectId}`);
       setFiles(response.data.data || []);
+      setError("");
     } catch (err) {
       setError(err.response?.data?.message || "Failed to load project files.");
     } finally {
@@ -32,10 +39,29 @@ export default function ProjectFiles({ project }) {
   }
 
   useEffect(() => {
-    loadFiles();
-    // project._id identifies the selected project's file list.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [project._id]);
+    if (!projectId) return undefined;
+
+    let cancelled = false;
+
+    async function fetchFiles() {
+      try {
+        const response = await api.get(`/files/project/${projectId}`);
+        if (!cancelled) {
+          setFiles(response.data.data || []);
+          setError("");
+        }
+      } catch (err) {
+        if (!cancelled) {
+          setError(err.response?.data?.message || "Failed to load project files.");
+        }
+      } finally {
+        if (!cancelled) setLoading(false);
+      }
+    }
+
+    fetchFiles();
+    return () => { cancelled = true; };
+  }, [projectId]);
 
   async function handleUpload(event) {
     const selectedFile = event.target.files?.[0];
@@ -43,7 +69,8 @@ export default function ProjectFiles({ project }) {
 
     const formData = new FormData();
     formData.append("file", selectedFile);
-    formData.append("projectId", project._id);
+    if (!projectId) return;
+    formData.append("projectId", projectId);
 
     try {
       setUploading(true);

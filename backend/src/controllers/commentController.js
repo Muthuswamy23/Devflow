@@ -1,51 +1,16 @@
-
 const mongoose = require("mongoose");
 const Comment = require("../models/comment");
-const Project = require("../models/Project");
 const Task = require("../models/Task");
-const Workspace = require("../models/workspace");
+const getAccessibleProject = require("../utils/projectAccess");
 const { createNotification } = require("../services/notificationServices");
 
 async function getTaskAccess(taskId, userId) {
-  if (!mongoose.isValidObjectId(taskId)) {
-    return { error: "Task not found", status: 404 };
-  }
-
+  if (!mongoose.isValidObjectId(taskId)) return { error: "Task not found", status: 404 };
   const task = await Task.findById(taskId);
-
-  if (!task) {
-    return { error: "Task not found", status: 404 };
-  }
-
-  const project = await Project.findById(task.project);
-
-  if (!project) {
-    return { error: "Project not found", status: 404 };
-  }
-
-  const workspace = await Workspace.findById(project.workspace);
-
-  const isProjectOwner = project.owner?.toString() === userId;
-
-  const isWorkspaceMember = workspace?.members?.some(
-    (member) => member.user?.toString() === userId
-  );
-
-  const isWorkspaceOwner =
-    workspace?.owner?.toString() === userId;
-
-  if (
-    !isProjectOwner &&
-    !isWorkspaceMember &&
-    !isWorkspaceOwner
-  ) {
-    return {
-      error: "Access denied",
-      status: 403,
-    };
-  }
-
-  return { task, project, workspace };
+  if (!task) return { error: "Task not found", status: 404 };
+  const projectAccess = await getAccessibleProject(task.project, userId);
+  if (projectAccess.error) return projectAccess;
+  return { task, ...projectAccess };
 }
 
 // ADD COMMENT
@@ -70,11 +35,9 @@ const addComment = async (req, res, next) => {
     );
 
     if (access.error) {
-      return res.status(access.status).json({
-        success: false,
-        message: access.error,
-      });
+      return res.status(access.status).json({ success: false, message: access.error });
     }
+    if (!access.canWrite) return res.status(403).json({ success: false, message: "Viewer role cannot add comments" });
 
     const savedComment = await Comment.create({
       content: content.trim(),
@@ -180,10 +143,9 @@ const deleteComment = async (req, res, next) => {
     const isCommentAuthor =
       comment.user.toString() === req.user.userId;
 
-    const isWorkspaceOwner =
-      access.workspace?.owner?.toString() === req.user.userId;
+    const canModerate = access.isWorkspaceOwner || access.isProjectOwner || access.isProjectManager;
 
-    if (!isCommentAuthor && !isWorkspaceOwner) {
+    if (!isCommentAuthor && !canModerate) {
       return res.status(403).json({
         success: false,
         message: "You can only delete your own comments",

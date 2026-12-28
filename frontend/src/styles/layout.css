@@ -14,3 +14,22 @@
   flex: 1;
   padding: 30px;
 }
+.sidebar-backdrop {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .sidebar-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 1100;
+    border: none;
+    background: rgba(15, 23, 42, 0.45);
+    cursor: pointer;
+  }
+
+  .dashboard-content {
+    padding: 20px 16px;
+  }
+}

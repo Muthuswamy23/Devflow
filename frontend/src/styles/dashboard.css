@@ -600,6 +600,6 @@
     }
 
     .task-filters{
-        flex-wrap: nowrap;
+        flex-wrap: wrap;
     }
 }

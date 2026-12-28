@@ -10,6 +10,7 @@ const createNotes = async (req, res, next) => {
     if (access.error) {
       return res.status(access.status).json({ success: false, message: access.error });
     }
+    if (!access.canWrite) return res.status(403).json({ success: false, message: "Viewer role cannot create notes" });
 
     const note = await Note.create({
       title,
@@ -55,7 +56,7 @@ const updateNotes = async (req, res, next) => {
 
     if (
       note.createdBy.toString() !== req.user.userId.toString() &&
-      !access.isWorkspaceOwner
+      !access.isProjectManager
     ) {
       return res.status(403).json({
         success: false,
@@ -92,7 +93,7 @@ const deleteNotes = async (req, res, next) => {
 
     if (
       note.createdBy.toString() !== req.user.userId.toString() &&
-      !access.isWorkspaceOwner
+      !access.isProjectManager
     ){
       return res.status(403).json({
         success: false,

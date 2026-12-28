@@ -13,7 +13,7 @@ const pageTitles = {
   "/settings": "Settings",
 };
 
-export default function Topbar() {
+export default function Topbar({ onMenuClick }){
   const location = useLocation();
   const [isOpen, setIsOpen] = useState(false);
   const [notifications, setNotifications] = useState([]);
@@ -110,6 +110,15 @@ export default function Topbar() {
   return (
     <header className="topbar">
       <div className="topbar-left">
+        <button
+          type="button"
+          className="mobile-menu-button"
+          onClick={onMenuClick}
+          aria-label="Open navigation menu"
+          aria-expanded={false}
+        >
+          <Menu size={23} />
+        </button>
         <h1>{pageTitle}</h1>
       </div>
 
@@ -117,9 +126,6 @@ export default function Topbar() {
         <div className="topbar-search">
           <Search size={18} />
           <input type="text" placeholder="Search anything" aria-label="Search anything" />
-        </div>
-        <div className="menu notification-button" type="button">
-          <Menu size={18}/>
         </div>
 
         <div className="notification-wrapper" ref={panelRef}>

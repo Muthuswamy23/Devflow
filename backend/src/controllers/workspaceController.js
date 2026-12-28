@@ -1,4 +1,3 @@
-
 const Workspace = require("../models/workspace");
 const User = require("../models/User");
 const Project = require("../models/Project");
@@ -98,7 +97,7 @@ const inviteMember = async (req, res, next) => {
 
     const alreadyMember = workspace.members.some(
       (member) => member.user.toString() === userId
-    );
+    ) || workspace.owner?.toString() === userId;
 
     if (alreadyMember) {
       return res.status(409).json({
@@ -140,6 +139,32 @@ const getWorkspace = async (req, res, next) => {
   } catch (error) {
     return next(error);
   }
+};
+
+const getWorkspaceMembers = async (req, res, next) => {
+  try {
+    const workspace = req.workspace || await Workspace.findById(req.params.id);
+    if (!workspace) return res.status(404).json({ success: false, message: "Workspace not found" });
+    await workspace.populate("owner", "name email");
+    await workspace.populate("members.user", "name email");
+    return res.status(200).json({ success: true, data: { owner: workspace.owner, members: workspace.members } });
+  } catch (error) { return next(error); }
+};
+
+const removeWorkspaceMember = async (req, res, next) => {
+  try {
+    const workspace = req.workspace || await Workspace.findById(req.params.id);
+    if (!workspace) return res.status(404).json({ success: false, message: "Workspace not found" });
+    const targetId = req.params.userId;
+    if (workspace.owner?.toString() === targetId) return res.status(400).json({ success: false, message: "The workspace owner cannot be removed" });
+    const memberIndex = workspace.members.findIndex((m) => m.user?.toString() === targetId);
+    if (memberIndex === -1) return res.status(404).json({ success: false, message: "Workspace member not found" });
+    workspace.members.splice(memberIndex, 1);
+    // Remove the departing workspace member from every project in this workspace.
+    await Project.updateMany({ workspace: workspace._id }, { $pull: { members: { user: targetId } } });
+    await workspace.save();
+    return res.status(200).json({ success: true, message: "Workspace member and project assignments removed" });
+  } catch (error) { return next(error); }
 };
 
 const updateWorkspace = async (req, res, next) => {
@@ -245,6 +270,8 @@ const deleteWorkspace = async (req, res, next) => {
 module.exports = {
   createWorkspace,
   inviteMember,
+  getWorkspaceMembers,
+  removeWorkspaceMember,
   getWorkspace,
   updateWorkspace,
   deleteWorkspace,

@@ -1,5 +1,5 @@
-
 import { useEffect, useState } from "react";
+
 import api from "../services/api";
 import CreateWorkspace from "../components/CreateWorkspace";
 import CreateProject from "../components/CreateProject";
@@ -9,6 +9,7 @@ import EditWorkspace from "../components/EditWorkspace";
 import EditProject from "../components/EditProject";
 import TaskDetails from "../components/TaskDetails";
 import ProjectFiles from "../components/ProjectFiles";
+import TeamMembersModal from "../components/TeamMembersModal";
 import {
   FolderKanban,
   ListTodo,
@@ -63,22 +64,12 @@ export default function Dashboard() {
   const [deletingWorkspaceId, setDeletingWorkspaceId] = useState(null);
   const [deletingProjectId, setDeletingProjectId] = useState(null);
   const [filesProjectId, setFilesProjectId] = useState("");
+  const [managingWorkspace, setManagingWorkspace] = useState(null);
 
-  // Keep the selected files project valid when projects change.
-  useEffect(() => {
-    if (projects.length === 0) {
-      setFilesProjectId("");
-      return;
-    }
-
-    const projectStillExists = projects.some(
-      (project) => project._id === filesProjectId
-    );
-
-    if (!projectStillExists) {
-      setFilesProjectId(projects[0]._id);
-    }
-  }, [projects, filesProjectId]);
+  // Keep the file selector on a valid project without synchronizing state in an effect.
+  const effectiveFilesProjectId = projects.some(
+    (project) => project._id === filesProjectId
+  ) ? filesProjectId : (projects[0]?._id || "");
 
   // Fetch workspaces.
   useEffect(() => {
@@ -124,15 +115,7 @@ export default function Dashboard() {
   // Fetch projects and tasks concurrently for the selected workspace.
   useEffect(() => {
     if (!selectedWorkspace?._id) {
-      setProjects([]);
-      setProjectError("");
-      setProjectsLoading(false);
-
-      setTasks([]);
-      setTasksError("");
-      setTasksLoading(false);
-
-      return;
+      return undefined;
     }
 
     let cancelled = false;
@@ -673,6 +656,18 @@ export default function Dashboard() {
                   <button
                     className="edit-task-button"
                     type="button"
+                    title="Manage workspace members"
+                    aria-label={`Manage members of ${workspace.name}`}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setManagingWorkspace(workspace);
+                    }}
+                  >
+                    <Users size={18} />
+                  </button>
+                  <button
+                    className="edit-task-button"
+                    type="button"
                     onClick={(e) => {
                       e.stopPropagation();
                       setEditingWorkspace(workspace);
@@ -799,7 +794,7 @@ export default function Dashboard() {
 
           <select
             className="workspace-select"
-            value={filesProjectId}
+            value={effectiveFilesProjectId}
             disabled={projects.length === 0 || projectsLoading}
             onChange={(event) => setFilesProjectId(event.target.value)}
           >
@@ -815,11 +810,13 @@ export default function Dashboard() {
           </select>
         </div>
 
-        {selectedWorkspace && filesProjectId && !projectsLoading && (
+        {selectedWorkspace &&
+        effectiveFilesProjectId &&
+        !projectsLoading && (
           <ProjectFiles
-            key={filesProjectId}
+            key={effectiveFilesProjectId}
             project={projects.find(
-              (project) => project._id === filesProjectId
+              (project) => project._id === effectiveFilesProjectId
             )}
           />
         )}
@@ -1026,6 +1023,23 @@ export default function Dashboard() {
           </div>
         )}
       </section>
+
+      {managingWorkspace && (
+        <TeamMembersModal
+          mode="workspace"
+          entity={managingWorkspace}
+          onClose={() => setManagingWorkspace(null)}
+          onChanged={() => {
+            // Refresh workspace data so removed members and role changes are reflected.
+            api.get("/workspaces").then((response) => {
+              const nextWorkspaces = response.data.data || [];
+              setWorkspaces(nextWorkspaces);
+              const current = nextWorkspaces.find((item) => item._id === managingWorkspace._id);
+              if (current) setSelectedWorkspace(current);
+            }).catch((requestError) => console.error("Could not refresh workspaces:", requestError));
+          }}
+        />
+      )}
 
       {showCreateWorkspace && (
         <CreateWorkspace

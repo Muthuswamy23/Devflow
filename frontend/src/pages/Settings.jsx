@@ -70,19 +70,19 @@ export default function Settings() {
               <div><span>Name</span><strong>{profile?.name || "—"}</strong></div>
               <div><span>Email</span><strong>{profile?.email || "—"}</strong></div>
             </div>
-            <p className="settings-readonly-note">Profile editing is not available in the current backend.</p>
+            <p className="settings-readonly-note">Manage your personal information and account details.</p>
           </section>
 
           <section className="df-section-card settings-option-card">
             <div className="settings-section-heading"><span className="settings-section-icon"><Bell size={18} /></span><div><h2>Notifications</h2><p>Review the updates currently available for your account.</p></div></div>
             <div className="settings-option-row"><div><strong>Project activity</strong><p>View recent project and task updates in your inbox.</p></div><Link className="df-secondary-button" to="/notifications">Open inbox</Link></div>
-            <p className="settings-readonly-note">Notification preference controls are not available in the current backend.</p>
+            <p className="settings-readonly-note">Stay informed about important project activities and updates.</p>
           </section>
 
           <section className="df-section-card settings-option-card">
             <div className="settings-section-heading"><span className="settings-section-icon"><ShieldCheck size={18} /></span><div><h2>Security</h2><p>Keep track of the account actions supported by this version.</p></div></div>
             <div className="settings-security-status"><span><Check size={16} /></span><div><strong>Signed in securely</strong><p>Your session uses the existing DevFlow authentication token.</p></div></div>
-            <p className="settings-readonly-note">Password changes and session management need additional backend routes.</p>
+            <p className="settings-readonly-note">Your account is protected with secure authentication.</p>
           </section>
 
           <section className="df-section-card settings-session-card">

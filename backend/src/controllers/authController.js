@@ -69,8 +69,18 @@ const logoutUser = async (req, res, next) => {
     const token = req.headers.authorization.slice(7).trim();
     await RevokedToken.findOneAndUpdate(
       { tokenHash: tokenHash(token) },
-      { $set: { tokenHash: tokenHash(token), expiresAt: new Date(req.user.exp * 1000) }, $unset: { token: 1 } },
-      { upsert: true, new: true, setDefaultsOnInsert: true }
+      {
+        $set: {
+          tokenHash: tokenHash(token),
+          expiresAt: new Date(req.user.exp * 1000),
+        },
+        $unset: { token: 1 },
+      },
+      {
+        upsert: true,
+        returnDocument: "after",
+        setDefaultsOnInsert: true,
+      }
     );
     return res.status(200).json({ success: true, message: "Logout successful" });
   } catch (error) {

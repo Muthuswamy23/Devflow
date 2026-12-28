@@ -27,6 +27,7 @@ const createTask = async (req, res, next) => {
 
     const access = await getAccessibleProject(projectId, req.user.userId);
     if (access.error) return res.status(access.status).json({ success: false, message: access.error });
+    if (!access.canWrite) return res.status(403).json({ success: false, message: "Viewer role cannot create tasks" });
 
     const task = await Task.create({
       title: title.trim(),
@@ -73,7 +74,10 @@ const getTasks = async (req, res, next) => {
     }
 
     const workspaceIds = workspaces.map((item) => item._id);
-    const projects = await Project.find({ workspace: { $in: workspaceIds } }).select("_id").lean();
+    const projects = await Project.find({
+      workspace: { $in: workspaceIds },
+      $or: [{ owner: req.user.userId }, { "members.user": req.user.userId }],
+    }).select("_id").lean();
     const projectIds = projects.map((item) => item._id);
     const filter = buildTaskSearchFilter({
       projectIds,
@@ -107,6 +111,7 @@ const updateTask = async (req, res, next) => {
 
     const access = await getAccessibleProject(task.project, req.user.userId);
     if (access.error) return res.status(access.status).json({ success: false, message: access.error });
+    if (!access.canWrite) return res.status(403).json({ success: false, message: "Viewer role cannot update tasks" });
 
     const allowedFields = ["title", "description", "status", "priority"];
     const unknownFields = Object.keys(req.body || {}).filter((field) => !allowedFields.includes(field));

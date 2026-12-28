@@ -105,9 +105,7 @@
   color: #6b7280;
   font-size: 12px;
 }
-.menu{
-  display: none;
-}
+
 .notification-refresh {
   border: 0;
   background: transparent;
@@ -185,8 +183,34 @@
   border-radius: 50%;
   color: #02a799;
 }
+.mobile-menu-button {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #374151;
+  cursor: pointer;
+}
 
-@media (max-width: 640px) {
+/* Mobile menu */
+@media (max-width: 768px) {
+  .mobile-menu-button {
+    display: flex;
+  }
+
+  .topbar-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .topbar-left h1 {
+    font-size: 1.25rem;
+  }
   .topbar {
     padding: 0 16px;
   }
@@ -201,8 +225,5 @@
 
   .notification-panel {
     right: -55px;
-  }
-  .menu{
-    display: block;
   }
 }
