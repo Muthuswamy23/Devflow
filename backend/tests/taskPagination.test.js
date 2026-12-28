@@ -41,13 +41,15 @@ describe("GET /api/tasks - Pagination", () => {
     };
 
     Workspace.find.mockReturnValue({
-      select: jest.fn().mockReturnValue({
-        lean: jest.fn().mockResolvedValue([
-          { _id: workspaceId },
-        ]),
-      }),
-    });
-
+    select: jest.fn().mockReturnValue({
+      lean: jest.fn().mockResolvedValue([
+        {
+          _id: workspaceId,
+          owner: userId,
+        },
+      ]),
+    }),
+  });
     Project.find.mockReturnValue({
       select: jest.fn().mockReturnValue({
         lean: jest.fn().mockResolvedValue([
@@ -77,8 +79,10 @@ describe("GET /api/tasks - Pagination", () => {
   test("returns the first 100 tasks", async () => {
     const query = mockTaskQuery(tasks.slice(0, 100));
 
-    await getTasks(req, res);
+    const next = jest.fn();
+    await getTasks(req, res, next);
 
+    expect(next).not.toHaveBeenCalled();
     expect(query.skip).toHaveBeenCalledWith(0);
     expect(query.limit).toHaveBeenCalledWith(100);
 
@@ -97,7 +101,10 @@ describe("GET /api/tasks - Pagination", () => {
 
     const query = mockTaskQuery(tasks.slice(100, 105));
 
-    await getTasks(req, res);
+    const next = jest.fn();
+    await getTasks(req, res, next);
+
+    expect(next).not.toHaveBeenCalled();
 
     expect(query.skip).toHaveBeenCalledWith(100);
     expect(query.limit).toHaveBeenCalledWith(100);

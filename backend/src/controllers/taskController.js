@@ -68,17 +68,37 @@ const getTasks = async (req, res, next) => {
       ? { $and: [{ _id: options.workspace }, membershipFilter] }
       : membershipFilter;
 
-    const workspaces = await Workspace.find(workspaceFilter).select("_id").lean();
-    if (options.workspace && workspaces.length === 0) {
-      return res.status(403).json({ success: false, message: "Access denied" });
-    }
+    const workspaces = await Workspace.find(workspaceFilter)
+  .select("_id owner")
+  .lean();
 
-    const workspaceIds = workspaces.map((item) => item._id);
-    const projects = await Project.find({
-      workspace: { $in: workspaceIds },
-      $or: [{ owner: req.user.userId }, { "members.user": req.user.userId }],
-    }).select("_id").lean();
-    const projectIds = projects.map((item) => item._id);
+if (options.workspace && workspaces.length === 0) {
+  return res.status(403).json({
+    success: false,
+    message: "Access denied",
+  });
+}
+
+const workspaceIds = workspaces.map((item) => item._id);
+
+const userId = req.user.userId.toString();
+
+const ownedWorkspaceIds = workspaces
+  .filter((workspace) => workspace.owner.toString() === userId)
+  .map((workspace) => workspace._id);
+
+const projects = await Project.find({
+  workspace: { $in: workspaceIds },
+  $or: [
+    { workspace: { $in: ownedWorkspaceIds } },
+    { owner: req.user.userId },
+    { "members.user": req.user.userId },
+  ],
+})
+  .select("_id")
+  .lean();
+
+const projectIds = projects.map((item) => item._id);
     const filter = buildTaskSearchFilter({
       projectIds,
       status: options.status,
@@ -147,10 +167,12 @@ const deleteTask = async (req, res, next) => {
 
     const access = await getAccessibleProject(task.project, req.user.userId);
     if (access.error) return res.status(access.status).json({ success: false, message: access.error });
-    if (!access.isWorkspaceOwner) {
+    if (!access.isWorkspaceOwner &&
+        !access.isProjectOwner &&
+        access.role !== "MANAGER") {
       return res.status(403).json({
         success: false,
-        message: "Only the workspace owner can delete tasks",
+        message: "Insufficient permissions to delete tasks",
       });
     }
     const comments = await Comment.find({ task: task._id }).select("_id");

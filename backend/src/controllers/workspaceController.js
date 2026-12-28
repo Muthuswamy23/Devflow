@@ -151,21 +151,74 @@ const getWorkspaceMembers = async (req, res, next) => {
   } catch (error) { return next(error); }
 };
 
+
 const removeWorkspaceMember = async (req, res, next) => {
   try {
-    const workspace = req.workspace || await Workspace.findById(req.params.id);
-    if (!workspace) return res.status(404).json({ success: false, message: "Workspace not found" });
+    const workspace =
+      req.workspace || await Workspace.findById(req.params.id);
+
+    if (!workspace) {
+      return res.status(404).json({
+        success: false,
+        message: "Workspace not found",
+      });
+    }
+
     const targetId = req.params.userId;
-    if (workspace.owner?.toString() === targetId) return res.status(400).json({ success: false, message: "The workspace owner cannot be removed" });
-    const memberIndex = workspace.members.findIndex((m) => m.user?.toString() === targetId);
-    if (memberIndex === -1) return res.status(404).json({ success: false, message: "Workspace member not found" });
+
+    // Workspace owner cannot be removed.
+    if (workspace.owner?.toString() === targetId) {
+      return res.status(400).json({
+        success: false,
+        message: "The workspace owner cannot be removed",
+      });
+    }
+
+    const memberIndex = workspace.members.findIndex(
+      (member) => member.user?.toString() === targetId
+    );
+
+    if (memberIndex === -1) {
+      return res.status(404).json({
+        success: false,
+        message: "Workspace member not found",
+      });
+    }
+
+    // A project owner must transfer ownership before leaving.
+    const ownedProject = await Project.findOne({
+      workspace: workspace._id,
+      owner: targetId,
+    }).select("_id name");
+
+    if (ownedProject) {
+      return res.status(409).json({
+        success: false,
+        message:
+          "This member owns projects. Transfer project ownership before removing them.",
+      });
+    }
+
+    // Remove the workspace membership.
     workspace.members.splice(memberIndex, 1);
-    // Remove the departing workspace member from every project in this workspace.
-    await Project.updateMany({ workspace: workspace._id }, { $pull: { members: { user: targetId } } });
+
+    // Remove their project-level assignments.
+    await Project.updateMany(
+      { workspace: workspace._id },
+      { $pull: { members: { user: targetId } } }
+    );
+
     await workspace.save();
-    return res.status(200).json({ success: true, message: "Workspace member and project assignments removed" });
-  } catch (error) { return next(error); }
+
+    return res.status(200).json({
+      success: true,
+      message: "Workspace member and project assignments removed",
+    });
+  } catch (error) {
+    return next(error);
+  }
 };
+
 
 const updateWorkspace = async (req, res, next) => {
   try {
