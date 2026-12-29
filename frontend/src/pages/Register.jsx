@@ -139,7 +139,12 @@ export default function Register() {
           <h1 className='head'>Join <span className='highlight'>Devflow</span> and get started!</h1>
           <p>Turn ideas into acheivement together.</p>
         </div>
-        <img src="../../assets/image2.png" alt="" srcSet="" width={100} className="image2" />
+        <img
+          src="/assets/image2.png"
+          alt="DevFlow registration illustration"
+          width={100}
+          className="image2"
+        />
       </div>
     </div>
   );
