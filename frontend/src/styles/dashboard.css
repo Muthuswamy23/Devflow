@@ -182,8 +182,6 @@
     margin: 0 0 6px;
 }
 .workspace_name p{
-    white-space: nowrap;
-    overflow: hidden;
     font-size: 12px;
     color: #6b7280;
     margin: 0;
@@ -218,6 +216,12 @@
     color: #dc2626;
     border-color: #bfdbfe;
 }
+.workspace-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+}
 .section-header {
     display: flex;
     justify-content: space-between;
@@ -242,6 +246,11 @@
     margin: 0;
 }
 
+.workspace-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
 .projects-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -289,6 +298,15 @@
     font-size: 1px;
     color: #0b2927;
     margin: 0;
+}
+.workspace-description {
+    width: 200px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    height: 50px;
+    font-size: 13px;
+    color: #6b7280;
+    margin: 7px 0px;
 }
 .project-description {
     font-size: 13px;
@@ -536,9 +554,12 @@
     }
 }
 
-@media (max-width: 1024px) {
+@media (max-width: 1054px) {
   .dashboard-stats {
         grid-template-columns: repeat(2, 1fr);
+  }
+  .workspace-grid{
+    grid-template-columns: 1fr;
   }
   .projects-grid {
         grid-template-columns: repeat(2, 1fr);
@@ -547,6 +568,10 @@
 @media (max-width: 768px) {
     .dashboard-content {
             padding: 18px;
+    }
+    .workspace-header{
+        flex-direction: column;
+        align-items: start;
     }
     
     .dashboard_welcome p {
@@ -584,6 +609,9 @@
     .workspace-select{
         padding: 5px 10px;
         font-size: 13px;
+    }
+     .projects-grid {
+        grid-template-columns: repeat(1, 1fr);
     }
     .workspace-card-content{
         display: flex;

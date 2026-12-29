@@ -588,7 +588,7 @@ export default function Dashboard() {
       </section>
 
       <section className="my-workspaces">
-        <div className="section-header workspace-header">
+        <div className=" workspace-header">
           <div>
             <h2 className="header-title">
               <Briefcase className="header-icon" />
@@ -628,7 +628,7 @@ export default function Dashboard() {
           </p>
         )}
 
-        <div className="projects-grid workspace-grid">
+        <div className=" workspace-grid">
           {!loading &&
             workspaces.map((workspace) => (
               <div
@@ -645,7 +645,7 @@ export default function Dashboard() {
 
                   <div className="workspace_name">
                     <h3>{workspace.name}</h3>
-                    <p className="project-description">
+                    <p className="workspace-description">
                       {workspace.description ||
                         "No description provided"}
                     </p>
