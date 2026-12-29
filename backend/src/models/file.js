@@ -1,43 +1,61 @@
-const mongoose = require("mongoose")
 
-const fileSchema = mongoose.Schema({
-    filename:{
-        type:String,
-        required:true
+const mongoose = require("mongoose");
+
+const fileSchema = new mongoose.Schema(
+  {
+    filename: {
+      type: String,
+      required: true,
     },
-    originalName:{
-        type:String,
-        required:true
+    originalName: {
+      type: String,
+      required: true,
     },
-    path:{
-        type:String,
-        required:true
+    // Retained for files stored on the old local filesystem.
+    path: {
+      type: String,
+      default: null,
     },
-    size:{
-        type:Number,
-        required:true
+    storageProvider: {
+      type: String,
+      enum: ["local", "cloudinary"],
+      default: "local",
+      required: true,
     },
-    mimeType:{
-        type:String,
-        required:true
+    publicId: {
+      type: String,
+      default: null,
     },
-    uploadedBy:{
-        type: mongoose.Schema.Types.ObjectId,
-        ref: "User",
-        required:true
+    resourceType: {
+      type: String,
+      default: "raw",
     },
-    project:{
-        type: mongoose.Schema.Types.ObjectId,
-        ref: "Project",
-        required:true
+    size: {
+      type: Number,
+      required: true,
     },
-    task:{
-        type: mongoose.Schema.Types.ObjectId,
-        ref: "Task"
-    }
-},{
-    timestamps:true
-})
+    mimeType: {
+      type: String,
+      required: true,
+    },
+    uploadedBy: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "User",
+      required: true,
+    },
+    project: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "Project",
+      required: true,
+    },
+    task: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "Task",
+    },
+  },
+  { timestamps: true }
+);
 
 fileSchema.index({ project: 1, createdAt: -1 });
-module.exports=mongoose.model("File",fileSchema)
+
+module.exports = mongoose.model("File", fileSchema);

@@ -13,7 +13,9 @@ const authMiddleware = async (req, res, next) => {
   let decoded;
   try {
     if (!process.env.JWT_SECRET) throw new Error("JWT_SECRET is not configured");
-    decoded = jwt.verify(token, process.env.JWT_SECRET);
+    decoded = jwt.verify(token, process.env.JWT_SECRET, {
+      algorithms: ["HS256"],
+    });
   } catch (_error) {
     return res.status(401).json({ success: false, message: "Invalid or expired token" });
   }

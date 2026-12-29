@@ -47,7 +47,14 @@ const loginUser = async (req, res, next) => {
       return res.status(401).json({ success: false, message: "Invalid email or password" });
     }
     if (!process.env.JWT_SECRET) return res.status(500).json({ success: false, message: "Authentication service is unavailable" });
-    const token = jwt.sign({ userId: user.id }, process.env.JWT_SECRET, { expiresIn: "1d" });
+    const token = jwt.sign(
+      { userId: user.id },
+      process.env.JWT_SECRET,
+      {
+        algorithm: "HS256",
+        expiresIn: "1d",
+      }
+    );
     return res.status(200).json({ success: true, message: "Login successful", token });
   } catch (error) {
     return next(error);
