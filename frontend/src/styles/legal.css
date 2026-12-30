@@ -1,0 +1,143 @@
+
+.legal-page {
+  min-height: 100vh;
+  background: #f7f9fa;
+  color: #252b35;
+  padding: 24px 7%;
+}
+
+.legal-header {
+  max-width: 1000px;
+  margin: 0 auto 45px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.legal-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: #606a76;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.legal-back:hover,
+.legal-footer a:hover {
+  color: #00a995;
+}
+
+.legal-brand {
+  color: #252b35;
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -1px;
+  text-decoration: none;
+}
+
+.legal-content {
+  max-width: 850px;
+  margin: 0 auto 60px;
+  padding: 48px 55px;
+  background: #fff;
+  border: 1px solid #e9edef;
+  border-radius: 16px;
+  box-shadow: 0 8px 35px rgba(30, 50, 60, 0.045);
+}
+
+.legal-icon {
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  background: #e5faf6;
+  color: #00a995;
+  margin-bottom: 20px;
+}
+
+.legal-eyebrow {
+  color: #00a995;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.legal-content h1 {
+  margin: 8px 0;
+  color: #202630;
+  font-size: clamp(30px, 5vw, 42px);
+  letter-spacing: -1.5px;
+}
+
+.legal-updated {
+  color: #89929c;
+  font-size: 13px;
+  margin-bottom: 30px;
+}
+
+.legal-content p,
+.legal-content li {
+  color: #626d79;
+  font-size: 14px;
+  line-height: 1.85;
+}
+
+.legal-content section {
+  margin-top: 32px;
+}
+
+.legal-content h2 {
+  color: #28323c;
+  font-size: 18px;
+  margin-bottom: 10px;
+}
+
+.legal-content ul {
+  padding-left: 22px;
+}
+
+.legal-content li {
+  padding-left: 5px;
+  margin-bottom: 6px;
+}
+
+.legal-content strong {
+  color: #38434e;
+}
+
+.legal-footer {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 15px;
+  border-top: 1px solid #edf0f1;
+  margin-top: 40px;
+  padding-top: 24px;
+}
+
+.legal-footer a {
+  color: #009f8e;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+@media (max-width: 600px) {
+  .legal-page {
+    padding: 18px 14px;
+  }
+
+  .legal-header {
+    margin-bottom: 25px;
+  }
+
+  .legal-content {
+    padding: 30px 22px;
+  }
+
+  .legal-footer {
+    flex-direction: column;
+  }
+}

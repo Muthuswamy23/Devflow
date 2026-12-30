@@ -115,11 +115,23 @@ export default function Register() {
             </label>
           </div>
           <div className="accept">
-            <input type="checkbox" name="" id="" required/>
-            <span>i agree to the {''}
-              <Link to="/terms" className='link'>Terms of service</Link> and {''}
-              <Link to="/terms" className='link'>Privacy Policy</Link>
-            </span>
+            <input
+              type="checkbox"
+              id="accept-terms"
+              name="acceptTerms"
+              required
+            />
+            <label htmlFor="accept-terms">
+              I agree to the{" "}
+              <Link to="/terms" className="link">
+                Terms of Service
+              </Link>{" "}
+              and{" "}
+              <Link to="/privacy" className="link">
+                Privacy Policy
+              </Link>
+              .
+            </label>
           </div>
           <button type="submit" className='button' disabled={loading}>
             {loading ? <p>Creating account...</p> : <p><UserPlus /><span>Create account</span></p>}
