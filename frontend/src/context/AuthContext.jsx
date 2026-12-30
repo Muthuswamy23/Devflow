@@ -2,18 +2,28 @@ import { useState } from "react";
 import api from "../services/api";
 import { AuthContext } from "./authStore";
 
-export function AuthProvider({ children }) {
-  const [token, setToken] = useState(localStorage.getItem("token"));
+const getStoredToken = () =>
+  localStorage.getItem("token") ||
+  sessionStorage.getItem("token");
 
-  async function login(email, password) {
+export function AuthProvider({ children }) {
+  const [token, setToken] = useState(getStoredToken);
+
+  async function login(email, password, rememberMe = false) {
     const response = await api.post("/auth/login", {
       email,
-      password
+      password,
     });
 
     const receivedToken = response.data.token;
 
-    localStorage.setItem("token", receivedToken);
+  
+    localStorage.removeItem("token");
+    sessionStorage.removeItem("token");
+
+    const storage = rememberMe ? localStorage : sessionStorage;
+    storage.setItem("token", receivedToken);
+
     setToken(receivedToken);
 
     return response.data;
@@ -21,13 +31,14 @@ export function AuthProvider({ children }) {
 
   async function logout() {
     try {
-      if (localStorage.getItem("token")) {
+      if (getStoredToken()) {
         await api.post("/auth/logout");
       }
     } catch (error) {
       console.error("Backend logout failed:", error);
     } finally {
       localStorage.removeItem("token");
+      sessionStorage.removeItem("token");
       setToken(null);
     }
   }
@@ -38,7 +49,7 @@ export function AuthProvider({ children }) {
         token,
         isAuthenticated: Boolean(token),
         login,
-        logout
+        logout,
       }}
     >
       {children}

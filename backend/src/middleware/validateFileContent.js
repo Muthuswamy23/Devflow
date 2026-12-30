@@ -43,9 +43,9 @@ module.exports = function validateFileContent(req, res, next) {
       const text = buffer.toString("utf8");
 
       const validUtf8 = Buffer.from(text, "utf8").equals(buffer);
-
-      const hasBinaryControls =
-        /[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/.test(text);
+      // Intentional: detect binary control characters in uploaded file content.
+      // eslint-disable-next-line no-control-regex
+      const hasBinaryControls =/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/.test(text);
 
       if (validUtf8 && !hasBinaryControls) {
         detected = {

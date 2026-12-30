@@ -1,3 +1,4 @@
+
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/useAuth";
@@ -16,6 +17,7 @@ export default function Login() {
   const [password, setPassword] = useState("");
 
   const [loading, setLoading] = useState(false);
+  const [rememberMe, setRememberMe] = useState(false);
   const [error, setError] = useState("");
   const [message, setMessage] = useState("");
 
@@ -31,7 +33,7 @@ export default function Login() {
     setLoading(true);
 
     try {
-      await login(email, password);
+      await login(email, password, rememberMe);
       setMessage("Login successful!");
       navigate("/dashboard", { replace: true });
     } catch (error) {
@@ -92,8 +94,18 @@ export default function Login() {
 
 
           <div className="remember">
-            <p className="re"><input type="checkbox" name="" id="" />Remember me</p>
-            <p className="forget_password"><Link to="/forget" className="link">Forget Password?</Link></p>
+            <label className="re">
+            <input
+                type="checkbox"
+                checked={rememberMe}
+                onChange={(e) => setRememberMe(e.target.checked)}
+              />
+              Remember me
+            </label>
+            <p className="forget_password">
+              <Link to="/forgot-password" className="link">
+                Forgot Password?
+              </Link></p>
           </div>
 
 

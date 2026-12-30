@@ -6,6 +6,8 @@ const {
     registerUser,
     loginUser,
     getProfile,
+    forgotPassword,
+    resetPassword,
     logoutUser
 } = require("../controllers/authController");
 
@@ -17,5 +19,7 @@ router.post("/auth/login", authRateLimiter, loginUser);
 router.post("/auth/register", authRateLimiter, registerUser);
 router.get("/users/me", authMiddleware, getProfile);
 router.post("/auth/logout", authMiddleware, logoutUser);
+router.post("/auth/forgot-password", authRateLimiter, forgotPassword);
+router.post("/auth/reset-password", authRateLimiter, resetPassword);
 
 module.exports = router;
