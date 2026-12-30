@@ -28,10 +28,10 @@ The application follows a client-server architecture with a React frontend, Node
 ![DevFlow Projects](screenshots/projects.webp)
 
 ### Task Management
-![DevFlow Tasks](screenshots/tasks.webp)
+![DevFlow Tasks](screenshots/task.webp)
 
 ### Workspace Collaboration
-![DevFlow Workspace Members](screenshots/workspace-members.webp)
+![DevFlow Workspace Members](screenshots/workspace-member.webp)
 
 ## Features
 
