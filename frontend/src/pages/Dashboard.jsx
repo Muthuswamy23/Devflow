@@ -573,7 +573,7 @@ export default function Dashboard() {
       <section className="dashboard_welcome">
         <div>
           <h1>
-            Welcome back, <span className="user-name">{userName ? ` ${userName}` : ""} !</span> 👋
+            Welcome back, <span className="user-name">{userName ? ` ${userName}` : ""} !</span> 
           </h1>
           <p>Here's what's happening with your projects today</p>
         </div>
